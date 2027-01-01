@@ -23,6 +23,6 @@
 
 | Project | What it is |
 |---|---|
-| [QuanticXero](https://quanticxero.com) | A live game trends site I build. Every day it reads Steam, Twitch, IGDB and Wikipedia to show what people are playing, what's breaking out and whether a game is worth your time. Java, Spring Boot, Postgres, Next.js. |
+| [QuanticXero](https://quanticxero.com) | An independent game guide, started in 2016. It helps players decide whether a game is worth their time. |
 | [Windows Vista, 2007](https://github.com/Evet7/vista-msn-2007) | A Vista desktop and MSN Messenger rebuilt in plain JavaScript, with its own window manager and no dependencies. [Open it](https://evet7.github.io/vista-msn-2007/) |
 | [Trust and Safety Handbook](https://github.com/Evet7/trust-and-safety-for-startup) | 17 chapters for startups, each one a skill an AI agent can load. Start with [verifying webhooks](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/moderation-callbacks/SKILL.md), [testing a model](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/model-evaluation/SKILL.md) or [agent memory](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/agent-memory-safety/SKILL.md). |
