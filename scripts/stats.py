@@ -1,32 +1,43 @@
 """Draws assets/stats.svg from my public GitHub contribution calendar.
 
 Run by .github/workflows/stats.yml every 6 hours. No dependencies.
-Local run: GITHUB_TOKEN=... python3 scripts/stats.py Evet7
+Local run: python3 scripts/stats.py Evet7
 """
-import json
-import os
+import re
 import sys
 import urllib.request
 
-QUERY = """query($login: String!) { user(login: $login) { contributionsCollection {
-  contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }"""
 OUT = "assets/stats.svg"
 
 
-def fetch_weeks(login, token):
-    """Returns (total, [[count per day] per week])."""
+def parse(page):
+    """Returns (total, [[count per day] per week]), oldest first.
+
+    Uses the same page my profile shows, so the numbers match. The GraphQL API
+    gave a slightly different total. If GitHub changes the page this raises,
+    the run fails, and the last good picture stays up.
+    """
+    total = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page)
+    dates = {}
+    for tag in re.findall(r"<td[^>]*data-date=[^>]*>", page):
+        day, cell = re.search(r'data-date="([^"]+)"', tag), re.search(r'\bid="([^"]+)"', tag)
+        dates[cell.group(1)] = day.group(1)
+    counts = {}
+    for cell, text in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)', page):
+        if cell in dates:
+            number = re.match(r"\s*([\d,]+) contribution", text)
+            counts[dates[cell]] = int(number.group(1).replace(",", "")) if number else 0
+    if not total or len(counts) < 360:
+        raise RuntimeError(f"GitHub's contributions page changed: read {len(counts)} days")
+    days = [counts[date] for date in sorted(counts)]
+    return int(total.group(1).replace(",", "")), [days[i:i + 7] for i in range(0, len(days), 7)]
+
+
+def fetch(login):
     request = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
-        headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-stats"},
-    )
+        f"https://github.com/users/{login}/contributions", headers={"User-Agent": "profile-stats"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        body = json.load(response)
-    if body.get("errors"):
-        raise RuntimeError(body["errors"])
-    calendar = body["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    weeks = [[d["contributionCount"] for d in w["contributionDays"]] for w in calendar["weeks"]]
-    return calendar["totalContributions"], weeks
+        return response.read().decode()
 
 
 def longest_streak(days):
@@ -71,6 +82,6 @@ def render(total, weeks):
 
 
 if __name__ == "__main__":
-    svg = render(*fetch_weeks(sys.argv[1], os.environ["GITHUB_TOKEN"]))
+    svg = render(*parse(fetch(sys.argv[1])))
     with open(OUT, "w") as file:
         file.write(svg)
