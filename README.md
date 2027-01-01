@@ -17,6 +17,8 @@
 
 **Tools:** Java, Spring, Python, SQL, MySQL, Postgres, BigQuery, GCP
 
+<img src="https://raw.githubusercontent.com/Evet7/Evet7/main/assets/stats.svg" alt="My GitHub contributions over the last year, by week. Redrawn every 6 hours." width="100%">
+
 ## Projects
 
 | Project | What it is |
