@@ -1,47 +1,25 @@
+# Ivette (Evet)
 
-# Hello Hello 👋, I'm Evet
-### A software engineer
+**Backend engineer.** I build Java services, APIs and data pipelines, and the AI systems that run on top of them. I've spent years doing that for Trust & Safety, where a quiet failure can hurt someone, so I build for the day things go wrong.
 
-![GitHub followers](https://img.shields.io/github/followers/evet7?color=7289da&logo=GitHub&style=for-the-badge)
-![Github profile views](https://komarev.com/ghpvc/?username=evet7&label=Profile%20views&color=7289da&style=for-the-badge)
+<img src="https://raw.githubusercontent.com/Evet7/Evet7/main/assets/terminal.png" alt="Terminal. whoami: backend engineer. Stack: Java, Spring, Python, SQL, MySQL, Postgres, BigQuery, GCP. Systems: APIs, queues, pipelines, AI agents, evals, Trust and Safety. On call: 4+ years." width="100%">
 
-- 🤖 I’m currently diving into **AI**.
+## What I build
 
-- 👯 I’m looking to collaborate on any project that will change the future!
+| Area | What that looks like |
+|---|---|
+| **APIs** | Java and Spring services behind web, mobile and desktop apps, plus APIs for outside developers |
+| **Data and jobs** | Queues, webhooks that survive retries, daily ingestion, large backfills with a kill switch |
+| **Reliability** | On call for what I ship: deadlocks, retry storms, vendor outages |
+| **AI systems** | AI agent teams with human review gates, and evals that run before a model gets to decide anything |
+| **Security** | API access audits, service authentication, row-level access on sensitive data |
+| **Trust & Safety** | Content scanning, reports and appeals, vendor migrations |
 
-- 🤔 I’m looking for help with learning more, I'm a sponge!
+**Tools:** Java, Spring, Python, SQL, MySQL, Postgres, BigQuery, GCP
 
-- 💬 Ask me about how I got into programing!
+## Projects
 
-[![Ryo-ma's github trophy](https://github-profile-trophy.vercel.app/?username=evet7&row=1)](https://github.com/ryo-ma/github-profile-trophy)
-
-## Connect with me:
-<p align="left">
-  <a href="https://twitter.com/thatiemsz" target="blank">
-    <img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="evet7" height="30" width="40" />
-  </a>
-</p>
-
-## Skills
-![My Skills](https://skillicons.dev/icons?i=java,python,spring,mysql,redis,postgresql,git,linux,docker,postman)
-
-## Git Stats
-[![GitHub Streak](https://streak-stats.demolab.com?user=evet7&theme=dark&hide_border=true)](https://git.io/streak-stats)
-
-<!--
-**Evet7/evet7** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-![visitors](https://visitor-badge.glitch.me/badge?page_id=evet7&left_color=green&right_color=red)
-![Jokes Card](https://readme-jokes.vercel.app/api?hideBorder&theme=dark&qColor=%23944bcc&aColor=%23bbdb51)
-![https://twitter.com/ExoSphinx_](https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=for-the-badge&logo=Twitter&logoColor=white)
-![My Skills](https://skillicons.dev/icons?i=py,git,github,discord,bootstrap,arduino)
-[![Ryo-ma's github trophy](https://github-profile-trophy.vercel.app/?username=evet7&row=1)](https://github.com/ryo-ma/github-profile-trophy)
-<img src='https://random-memer.herokuapp.com/' title="Meme" alt="Please refresh the page if the meme doesn't show up.">
-![Snake animation of GitHub contribution stats](https://raw.githubusercontent.com/evet7/evet7/output/snake.svg)
-<p>
-  <img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=evet7&show_icons=true&locale=en&layout=compact&theme=radical" alt="evet7" />
-  &nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=evet7&show_icons=true&locale=en&theme=radical" alt="evet7" />
-</p>
--->
-
-
-
+| Project | What it is |
+|---|---|
+| [Windows Vista, 2007](https://github.com/Evet7/vista-msn-2007) | A Vista desktop and MSN Messenger rebuilt in plain JavaScript, with its own window manager and no dependencies. [Open it](https://evet7.github.io/vista-msn-2007/) |
+| [Trust and Safety Handbook](https://github.com/Evet7/trust-and-safety-for-startup) | 17 chapters for startups, each one a skill an AI agent can load. Start with [verifying webhooks](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/moderation-callbacks/SKILL.md), [testing a model](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/model-evaluation/SKILL.md) or [agent memory](https://github.com/Evet7/trust-and-safety-for-startup/blob/main/chapters/agent-memory-safety/SKILL.md). |
